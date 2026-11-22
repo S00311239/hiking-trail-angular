@@ -1,0 +1,20 @@
+
+<div class="hike-list-container">
+  <h2>Hiking Trails</h2>
+
+  @let s = state();
+
+  @if (s.status === 'loading') {
+    <p>Loading hikes...</p>
+  } @else if (s.status === 'error') {
+    <p role="alert">{{ s.message }}</p>
+  } @else if (s.data.length === 0) {
+    <p>No hikes available at the moment.</p>
+  } @else {
+    <div class="grid">
+      @for (hike of s.data; track hike._id) {
+        <app-hike-card [hike]="hike" />
+      }
+    </div>
+  }
+</div>
