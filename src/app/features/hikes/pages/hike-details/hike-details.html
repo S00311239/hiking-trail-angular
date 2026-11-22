@@ -1,1 +1,37 @@
-<p>hike-details works!</p>
+
+<div class="hike-details-container">
+
+  @let s = state();
+
+  @if (s.status === 'loading') {
+    <p>Loading hike details...</p>
+  }
+  @else if (s.status === 'error') {
+    <p role="alert">{{ s.message }}</p>
+  }
+  @else {
+    <h2>{{ s.data.name }}</h2>
+
+    <p><strong>Location:</strong> {{ s.data.location }}</p>
+    <p><strong>Description:</strong> {{ s.data.description }}</p>
+    <p><strong>Distance:</strong> {{ s.data.distanceInKm }} km</p>
+    <p><strong>Difficulty:</strong> {{ s.data.difficulty }}</p>
+    <p><strong>Estimated duration:</strong> {{ s.data.duration }} minutes</p>
+
+    <h3>Reviews</h3>
+
+    @if (s.data.reviews.length === 0) {
+      <p>No reviews yet.</p>
+    }
+    @else {
+      @for (review of s.data.reviews; track review._id) {
+        <div class="review">
+          <p><strong>Rating:</strong> {{ review.rating }}/5</p>
+          <p>{{ review.comment }}</p>
+          <p>{{ review.reviewDate }}</p>
+        </div>
+      }
+    }
+  }
+
+</div>

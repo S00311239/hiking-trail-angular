@@ -5,8 +5,8 @@ export interface Hike {
   name: string;
   location: string;
   description: string;
-  distanceKm: number;
+  distanceInKm: number;
   difficulty: string;
-  estimatedDurationMinutes: number;
+  duration: number;
   reviews: Review[];
 }

@@ -14,9 +14,11 @@ export class HikeService {
   private apiUrl = 'http://localhost:3000/api/v1/hikes';
 
   getHikes(): Observable<Hike[]> {
-    return this.http.get<Hike[]>(this.apiUrl)  
+    return this.http.get<Hike[]>(this.apiUrl);  
   }
-
   
+  getHikeById(id: string): Observable<Hike> {
+    return this.http.get<Hike>(`${this.apiUrl}/${id}`);  
+  }
 
 }
