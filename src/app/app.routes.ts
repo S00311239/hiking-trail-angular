@@ -15,5 +15,9 @@ export const routes: Routes = [
   {
     path: 'hikes/:id',
     component: HikeDetails
-  } 
+  },
+  {
+    path: 'hikes/:id/edit',
+    component: HikeForm
+  }
 ];

@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Hike, CreateHikeDto } from '../models/hike.model';
+import { Hike, CreateHikeDto, UpdateHikeDto } from '../models/hike.model';
 
 
 @Injectable({
@@ -23,6 +23,9 @@ export class HikeService {
 
   addHike(hike: CreateHikeDto): Observable<Hike> {
     return this.http.post<Hike>(this.apiUrl, hike);
+  }
+  updateHike(id: string, changes: UpdateHikeDto): Observable<Hike> {
+    return this.http.put<Hike>(`${this.apiUrl}/${id}`, changes);
   }
 
 }

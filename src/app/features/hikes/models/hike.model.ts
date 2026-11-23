@@ -6,7 +6,7 @@ export interface Hike {
   location: string;
   description: string;
   distanceInKm: number;
-  difficulty: string;
+  difficulty: 'easy' | 'medium' | 'hard';  
   duration: number;
   reviews: Review[];
 }
@@ -16,7 +16,15 @@ export interface CreateHikeDto {
   location: string;
   description: string;
   distanceInKm: number;
-  difficulty: string;
+  difficulty: 'easy' | 'medium' | 'hard';  
   duration: number;
 }
 
+export interface UpdateHikeDto {
+  name: string;
+  location: string;
+  description: string;
+  distanceInKm: number;
+  difficulty: 'easy' | 'medium' | 'hard';
+  duration: number;
+}

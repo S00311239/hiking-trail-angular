@@ -4,10 +4,15 @@ import { switchMap } from 'rxjs';
 import { LoadState, withLoadState } from '../../../../shared/load-state';
 import { Hike } from '../../models/hike.model';
 import { HikeService } from '../../services/hike';
+import { RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-hike-details',
-  imports: [],
+  imports: [
+    RouterLink,
+    MatButtonModule
+  ],
   templateUrl: './hike-details.html',
   styleUrl: './hike-details.scss',
 })

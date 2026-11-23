@@ -1,22 +1,29 @@
+<h2>{{ id() ? 'Edit Hike' : 'Create Hike' }}</h2>
+
+@if (saving()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (saveError()) {
+  <p class="error">{{ saveError() }}</p>
+}
 
 <form [formGroup]="hikeForm" (ngSubmit)="onSubmit()" class="hike-form">
-    @if (saving()) {
-    <mat-progress-bar mode="buffer" />
-  }
-  <h2>Create a New Hike</h2>
 
   <mat-form-field appearance="outline">
     <mat-label>Hike Name</mat-label>
-    <input matInput formControlName="name" placeholder="Enter hike name" />
+    <input matInput formControlName="name" />
 
     @if (hikeForm.controls.name.hasError('required')) {
-      <mat-error>Hike name is required</mat-error>
+      <mat-error>Name is required</mat-error>
+    } @else if (hikeForm.controls.name.hasError('minlength')) {
+      <mat-error>Name must be at least 3 characters</mat-error>
     }
   </mat-form-field>
 
   <mat-form-field appearance="outline">
     <mat-label>Location</mat-label>
-    <input matInput formControlName="location" placeholder="e.g. Wicklow, Ireland" />
+    <input matInput formControlName="location" />
 
     @if (hikeForm.controls.location.hasError('required')) {
       <mat-error>Location is required</mat-error>
@@ -25,7 +32,7 @@
 
   <mat-form-field appearance="outline">
     <mat-label>Description</mat-label>
-    <textarea matInput formControlName="description" placeholder="Describe the hike"></textarea>
+    <textarea matInput formControlName="description" rows="4"></textarea>
 
     @if (hikeForm.controls.description.hasError('required')) {
       <mat-error>Description is required</mat-error>
@@ -35,8 +42,8 @@
   <mat-form-field appearance="outline">
     <mat-label>Distance (km)</mat-label>
     <input matInput type="number" formControlName="distanceInKm" />
-    @if (hikeForm.controls.distanceInKm.hasError('required')) {
 
+    @if (hikeForm.controls.distanceInKm.hasError('required')) {
       <mat-error>Distance is required</mat-error>
     } @else if (hikeForm.controls.distanceInKm.hasError('min')) {
       <mat-error>Distance must be greater than zero</mat-error>
@@ -50,14 +57,12 @@
       <mat-option value="medium">Medium</mat-option>
       <mat-option value="hard">Hard</mat-option>
     </mat-select>
-    @if (hikeForm.controls.difficulty.hasError('required')) {
-      <mat-error>Please select a difficulty</mat-error>
-    }
   </mat-form-field>
 
   <mat-form-field appearance="outline">
     <mat-label>Duration (minutes)</mat-label>
     <input matInput type="number" formControlName="duration" />
+
     @if (hikeForm.controls.duration.hasError('required')) {
       <mat-error>Duration is required</mat-error>
     } @else if (hikeForm.controls.duration.hasError('min')) {
@@ -65,6 +70,17 @@
     }
   </mat-form-field>
 
-  <button matButton="filled" type="submit" [disabled]="saving()">
-    {{ saving() ? 'Saving...' : 'Save Hike' }}
-</button></form>
+  <div class="button-group">
+
+    <button
+      matButton="filled"
+      type="submit"
+      [disabled]="saving()">
+      {{ saving() ? 'Saving...' : (id() ? 'Update Hike' : 'Create Hike') }}
+    </button>
+
+    <a matButton routerLink="/hikes">Cancel</a>
+
+  </div>
+
+</form>

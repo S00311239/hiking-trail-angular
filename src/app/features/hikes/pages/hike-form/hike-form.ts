@@ -1,80 +1,115 @@
-
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, signal, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+
 import { HikeService } from '../../services/hike';
-import { CreateHikeDto } from '../../models/hike.model';
+import { CreateHikeDto, UpdateHikeDto } from '../../models/hike.model';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatCardModule } from '@angular/material/card';
 import { MatSelectModule } from '@angular/material/select';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-hike-form',
   imports: [
     ReactiveFormsModule,
+    RouterLink,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
-    MatCardModule,
     MatSelectModule,
+    MatSnackBarModule,
     MatProgressBarModule
   ],
   templateUrl: './hike-form.html',
-  styleUrl: './hike-form.scss',
+  styleUrl: './hike-form.scss'
 })
-
-export class HikeForm {
+export class HikeForm implements OnInit {
 
   private formBuilder = inject(FormBuilder);
   private hikeService = inject(HikeService);
-  private snackBar = inject(MatSnackBar);
   private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
 
-  saving = signal(false);
+  // Optional ID: undefined means create, a value means edit
+  readonly id = input<string>();
 
-  hikeForm = this.formBuilder.nonNullable.group({
-    name: ['', Validators.required],
+  readonly saving = signal(false);
+  readonly saveError = signal<string | null>(null);
+
+  readonly hikeForm = this.formBuilder.nonNullable.group({
+    name: ['', [Validators.required, Validators.minLength(3)]],
     location: ['', Validators.required],
     description: ['', Validators.required],
-    distanceInKm: [0, [Validators.required, Validators.min(0.1)]],
-    difficulty: ['', Validators.required],
-    duration: [0, [Validators.required, Validators.min(1)]],
+    distanceInKm: [1, [Validators.required, Validators.min(0.1)]],
+    difficulty: ['easy' as 'easy' | 'medium' | 'hard', Validators.required],
+    duration: [60, [Validators.required, Validators.min(1)]]
   });
 
+  ngOnInit(): void {
+    const id = this.id();
+
+    if (!id) return;
+
+    this.hikeService.getHikeById(id).subscribe({
+      next: (hike) => {
+        this.hikeForm.patchValue({
+          name: hike.name,
+          location: hike.location,
+          description: hike.description,
+          distanceInKm: hike.distanceInKm,
+          difficulty: hike.difficulty,
+          duration: hike.duration
+        });
+      },
+      error: (err: Error) => this.saveError.set(err.message)
+    });
+  }
+
   onSubmit(): void {
+
     if (this.hikeForm.invalid) {
       this.hikeForm.markAllAsTouched();
       return;
     }
 
     this.saving.set(true);
+    this.saveError.set(null);
     this.hikeForm.disable();
 
-    const hikeData: CreateHikeDto = this.hikeForm.getRawValue();
+    const formValue = this.hikeForm.getRawValue();
 
-    this.hikeService.addHike(hikeData).subscribe({
-      next: (response) => {
-        this.snackBar.open('Hike saved successfully!', 'Close', {
-          duration: 5000
-        });
+    const newHike: CreateHikeDto = {
+      ...formValue
+    };
 
-        console.log('Hike added successfully:', response);
+    const id = this.id();
+
+    const changes: UpdateHikeDto = {
+      ...formValue
+    };
+
+    const request = id
+      ? this.hikeService.updateHike(id, changes)
+      : this.hikeService.addHike(newHike);
+
+    request.subscribe({
+      next: () => {
+        this.snackBar.open(
+          id ? 'Hike updated successfully!' : 'Hike created successfully!',
+          'Close',
+          { duration: 3000 }
+        );
+
         this.router.navigate(['/hikes']);
       },
-      error: (error) => {
-        console.error('Error adding hike:', error);
-
+      error: (err: Error) => {
+        this.saveError.set(err.message);
         this.saving.set(false);
         this.hikeForm.enable();
-
-        this.snackBar.open('Error saving hike. Please try again.', 'Close', {
-          duration: 5000
-        });
       }
     });
   }

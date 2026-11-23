@@ -1,4 +1,3 @@
-
 <div class="hike-details-container">
 
   @let s = state();
@@ -17,6 +16,12 @@
     <p><strong>Distance:</strong> {{ s.data.distanceInKm }} km</p>
     <p><strong>Difficulty:</strong> {{ s.data.difficulty }}</p>
     <p><strong>Estimated duration:</strong> {{ s.data.duration }} minutes</p>
+
+    <a
+      matButton="filled"
+      [routerLink]="['/hikes', s.data._id, 'edit']">
+      Edit Hike
+    </a>
 
     <h3>Reviews</h3>
 
