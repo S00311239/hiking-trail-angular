@@ -10,3 +10,13 @@ export interface Hike {
   duration: number;
   reviews: Review[];
 }
+
+export interface CreateHikeDto {
+  name: string;
+  location: string;
+  description: string;
+  distanceInKm: number;
+  difficulty: string;
+  duration: number;
+}
+
