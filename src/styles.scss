@@ -37,3 +37,63 @@ body {
   height: 100%;
 }
 /* You can add global styles to this file, and also import other style files */
+
+/* Responsive layout */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+}
+
+.hike-list-container,
+.hike-details-container {
+  width: min(100% - 2rem, 1200px);
+  margin: 2rem auto;
+}
+
+/* Hike cards */
+.hike-list-container .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.5rem;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Forms */
+form {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+  .hike-list-container,
+  .hike-details-container {
+    width: calc(100% - 2rem);
+    margin: 1rem auto;
+  }
+
+  .hike-list-container .grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  button,
+  a[matButton] {
+    max-width: 100%;
+  }
+}

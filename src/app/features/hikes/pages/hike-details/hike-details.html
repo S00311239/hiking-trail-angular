@@ -10,7 +10,7 @@
     <p role="alert">{{ s.message }}</p>
   }
   @else {
-    <h2>{{ s.data.name }}</h2>
+    <h1>{{ s.data.name }}</h1>
 
     <p><strong>Location:</strong> {{ s.data.location }}</p>
     <p><strong>Description:</strong> {{ s.data.description }}</p>
@@ -44,7 +44,7 @@
     }
     @else {
       @for (review of s.data.reviews; track review._id) {
-        <div class="review">
+        <article class="review">
           <p><strong>Rating:</strong> {{ review.rating }}/5</p>
           <p>{{ review.comment }}</p>
           <p>{{ review.reviewDate }}</p>
@@ -56,7 +56,7 @@
             (click)="editReview(review)">
             Edit Review
           </button>
-        </div>
+        </article>
       }
     }
 
