@@ -17,11 +17,25 @@
     <p><strong>Difficulty:</strong> {{ s.data.difficulty }}</p>
     <p><strong>Estimated duration:</strong> {{ s.data.duration }} minutes</p>
 
+    <!-- Edit Hike -->
     <a
       matButton="filled"
       [routerLink]="['/hikes', s.data._id, 'edit']">
       Edit Hike
     </a>
+
+    <!-- Delete Hike -->
+    <button
+      matButton="outlined"
+      (click)="deleteHike(s.data)"
+      [disabled]="deleting()">
+      {{ deleting() ? 'Deleting...' : 'Delete Hike' }}
+    </button>
+
+    <!-- Delete Error -->
+    @if (deleteError(); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
 
     <h3>Reviews</h3>
 

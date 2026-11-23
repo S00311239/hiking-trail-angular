@@ -24,8 +24,12 @@ export class HikeService {
   addHike(hike: CreateHikeDto): Observable<Hike> {
     return this.http.post<Hike>(this.apiUrl, hike);
   }
+
   updateHike(id: string, changes: UpdateHikeDto): Observable<Hike> {
     return this.http.put<Hike>(`${this.apiUrl}/${id}`, changes);
+  }
+  deleteHike(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
 }
