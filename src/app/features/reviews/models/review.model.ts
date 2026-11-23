@@ -4,3 +4,8 @@ export interface Review {
   comment: string;
   reviewDate: string;
 }
+
+export interface CreateReviewDto {
+  rating: number;
+  comment: string;
+}

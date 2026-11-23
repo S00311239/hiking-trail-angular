@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Hike, CreateHikeDto, UpdateHikeDto } from '../models/hike.model';
+import { CreateReviewDto } from '../../reviews/models/review.model';
 
 
 @Injectable({
@@ -30,6 +31,17 @@ export class HikeService {
   }
   deleteHike(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  updateReview(
+    hikeId: string,
+    reviewId: string,
+    changes: CreateReviewDto
+  ): Observable<Hike> {
+    return this.http.put<Hike>(
+      `${this.apiUrl}/${hikeId}/reviews/${reviewId}`,
+      changes
+    );
   }
 
 }

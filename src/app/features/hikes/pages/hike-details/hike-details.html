@@ -1,3 +1,4 @@
+
 <div class="hike-details-container">
 
   @let s = state();
@@ -32,7 +33,6 @@
       {{ deleting() ? 'Deleting...' : 'Delete Hike' }}
     </button>
 
-    <!-- Delete Error -->
     @if (deleteError(); as message) {
       <p class="error" role="alert">{{ message }}</p>
     }
@@ -48,8 +48,78 @@
           <p><strong>Rating:</strong> {{ review.rating }}/5</p>
           <p>{{ review.comment }}</p>
           <p>{{ review.reviewDate }}</p>
+
+          <!-- Edit Review -->
+          <button
+            matButton="outlined"
+            type="button"
+            (click)="editReview(review)">
+            Edit Review
+          </button>
         </div>
       }
+    }
+
+    <!-- Create / Edit Review -->
+    <h3>{{ editingReview() ? 'Edit Review' : 'Leave a Review' }}</h3>
+
+    <form [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Rating (1-5)</mat-label>
+        <input
+          matInput
+          type="number"
+          formControlName="rating"
+          min="1"
+          max="5">
+
+        @if (reviewForm.controls.rating.hasError('required')) {
+          <mat-error>Rating is required.</mat-error>
+        }
+        @if (reviewForm.controls.rating.hasError('min') ||
+             reviewForm.controls.rating.hasError('max')) {
+          <mat-error>Rating must be between 1 and 5.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Comment</mat-label>
+        <textarea
+          matInput
+          formControlName="comment"
+          rows="4">
+        </textarea>
+
+        @if (reviewForm.controls.comment.hasError('required')) {
+          <mat-error>Comment is required.</mat-error>
+        }
+      </mat-form-field>
+
+      <button
+        matButton="filled"
+        type="submit"
+        [disabled]="submittingReview()">
+        {{ submittingReview() ? 'Saving...' : (editingReview() ? 'Update Review' : 'Submit Review') }}
+      </button>
+
+      @if (editingReview()) {
+        <button
+          matButton="text"
+          type="button"
+          (click)="cancelReviewEdit()">
+          Cancel
+        </button>
+      }
+
+    </form>
+
+    @if (reviewError(); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+
+    @if (reviewSuccess()) {
+      <p role="status">Review saved successfully.</p>
     }
   }
 
