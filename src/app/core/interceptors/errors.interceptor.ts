@@ -24,11 +24,14 @@ export function friendlyMessage(error: HttpErrorResponse): string {
 export const errorInterceptor: HttpInterceptorFn = (req, next) =>
   next(req).pipe(
     catchError((error: HttpErrorResponse) => {
-      console.error(
-        `HTTP ${error.status} ${req.method} ${req.url}`,
-        error
-      );
+      console.error(`HTTP ${error.status} ${req.method} ${req.url}`, error);
 
-      return throwError(() => new Error(friendlyMessage(error)));
+      let message = friendlyMessage(error);
+
+      if (error.status === 409 && req.url.includes('/auth/register')) {
+        message = 'This email is already registered.';
+      }
+
+      return throwError(() => new Error(message));
     })
   );

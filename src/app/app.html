@@ -1,1 +1,13 @@
 <router-outlet />
+<nav>
+  @if (auth.isAuthenticated()) {
+    <span>{{ auth.currentUser()?.email }}</span>
+
+    <button mat-button (click)="auth.logout()">
+      Log out
+    </button>
+  } @else {
+    <a mat-button routerLink="/login">Log in</a>
+    <a mat-button routerLink="/register">Register</a>
+  }
+</nav>

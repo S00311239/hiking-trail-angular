@@ -29,16 +29,25 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 })
 export class HikeForm implements OnInit {
 
+  // Creates the reactive form
   private formBuilder = inject(FormBuilder);
+
+  // Sends requests to Express
   private hikeService = inject(HikeService);
+
+  // Navigates after submission
   private router = inject(Router);
+  
+  // Displays success notifications
   private snackBar = inject(MatSnackBar);
 
-  // Optional ID: undefined means create, a value means edit
+  // Optional ID meaning: undefined means create, a value means edit
   readonly id = input<string>();
 
   readonly saving = signal(false);
   readonly saveError = signal<string | null>(null);
+
+
 
   readonly hikeForm = this.formBuilder.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(3)]],
@@ -49,9 +58,12 @@ export class HikeForm implements OnInit {
     duration: [60, [Validators.required, Validators.min(1)]]
   });
 
+
+
   ngOnInit(): void {
     const id = this.id();
 
+    // checking whether its creating or editiing
     if (!id) return;
 
     this.hikeService.getHikeById(id).subscribe({
@@ -69,8 +81,11 @@ export class HikeForm implements OnInit {
     });
   }
 
+
+
   onSubmit(): void {
 
+    // checking form validation
     if (this.hikeForm.invalid) {
       this.hikeForm.markAllAsTouched();
       return;
@@ -80,6 +95,7 @@ export class HikeForm implements OnInit {
     this.saveError.set(null);
     this.hikeForm.disable();
 
+    // retrieve values from all the form control
     const formValue = this.hikeForm.getRawValue();
 
     const newHike: CreateHikeDto = {
@@ -92,6 +108,7 @@ export class HikeForm implements OnInit {
       ...formValue
     };
 
+    // handles create or edit hike
     const request = id
       ? this.hikeService.updateHike(id, changes)
       : this.hikeService.addHike(newHike);
