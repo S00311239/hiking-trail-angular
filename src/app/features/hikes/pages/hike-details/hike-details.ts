@@ -12,6 +12,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { ReviewService, } from '../../../reviews/services/review';
 import { CreateReviewDto, Review } from '../../../reviews/models/review.model';
+import { AuthCustomService } from '../../../../core/auth/auth-custom';
 
 @Component({
   selector: 'app-hike-details',
@@ -27,6 +28,8 @@ import { CreateReviewDto, Review } from '../../../reviews/models/review.model';
   styleUrl: './hike-details.scss',
 })
 export class HikeDetails {
+
+  protected readonly auth = inject(AuthCustomService);
   private hikeService = inject(HikeService);
   private reviewService = inject(ReviewService);
   private fb = inject(FormBuilder);

@@ -1,0 +1,22 @@
+.card {
+  padding: 20px;
+  border: 1px solid lightpink;
+  border-radius: 8px;
+  background-color: white;
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+h3 {
+  margin: 0;
+  color: #284b36;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}

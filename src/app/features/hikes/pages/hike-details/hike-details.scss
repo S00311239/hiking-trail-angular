@@ -1,0 +1,20 @@
+.hike-details-container {
+  padding: 20px;
+}
+
+.hike-details-card,
+.review-card {
+  border: 1px solid lightpink;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+  background-color: white;
+}
+
+.hike-details-card h1 {
+  margin-top: 0;
+}
+
+.review-card p {
+  margin: 10px 0;
+}

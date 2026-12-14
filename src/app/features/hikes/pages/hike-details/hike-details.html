@@ -10,52 +10,61 @@
     <p role="alert">{{ s.message }}</p>
   }
   @else {
-    <h1>{{ s.data.name }}</h1>
 
-    <p><strong>Location:</strong> {{ s.data.location }}</p>
-    <p><strong>Description:</strong> {{ s.data.description }}</p>
-    <p><strong>Distance:</strong> {{ s.data.distanceInKm }} km</p>
-    <p><strong>Difficulty:</strong> {{ s.data.difficulty }}</p>
-    <p><strong>Estimated duration:</strong> {{ s.data.duration }} minutes</p>
+    <!-- Main Hike Card -->
+    <div class="hike-details-card">
+      <h1>{{ s.data.name }}</h1>
 
-    <!-- Edit Hike -->
-    <a
-      matButton="filled"
-      [routerLink]="['/hikes', s.data._id, 'edit']">
-      Edit Hike
-    </a>
+      <p><strong>Location:</strong> {{ s.data.location }}</p>
+      <p><strong>Description:</strong> {{ s.data.description }}</p>
+      <p><strong>Distance:</strong> {{ s.data.distanceInKm }} km</p>
+      <p><strong>Difficulty:</strong> {{ s.data.difficulty }}</p>
+      <p><strong>Estimated duration:</strong> {{ s.data.duration }} minutes</p>
 
-    <!-- Delete Hike -->
-    <button
-      matButton="outlined"
-      (click)="deleteHike(s.data)"
-      [disabled]="deleting()">
-      {{ deleting() ? 'Deleting...' : 'Delete Hike' }}
-    </button>
+      <!-- Edit Hike -->
+      @if (auth.isAuthenticated()) {
+        <a matButton="filled" [routerLink]="['/hikes', s.data._id, 'edit']">
+          Edit Hike
+        </a>
+      }
 
-    @if (deleteError(); as message) {
-      <p class="error" role="alert">{{ message }}</p>
-    }
+      <!-- Delete Hike -->
+      @if (auth.isAuthenticated()) {
+        <button
+          matButton="outlined"
+          (click)="deleteHike(s.data)"
+          [disabled]="deleting()">
+          {{ deleting() ? 'Deleting...' : 'Delete Hike' }}
+        </button>
 
-    <h3>Reviews</h3>
+        @if (deleteError(); as message) {
+          <p class="error" role="alert">{{ message }}</p>
+        }
+      }
+    </div>
+
+    <!-- Reviews -->
+    <h2>Reviews</h2>
 
     @if (s.data.reviews.length === 0) {
       <p>No reviews yet.</p>
     }
     @else {
       @for (review of s.data.reviews; track review._id) {
-        <article class="review">
+        <article class="review-card">
           <p><strong>Rating:</strong> {{ review.rating }}/5</p>
           <p>{{ review.comment }}</p>
           <p>{{ review.reviewDate }}</p>
 
           <!-- Edit Review -->
-          <button
-            matButton="outlined"
-            type="button"
-            (click)="editReview(review)">
-            Edit Review
-          </button>
+          @if (auth.isAuthenticated()) {
+            <button
+              matButton="outlined"
+              type="button"
+              (click)="editReview(review)">
+              Edit Review
+            </button>
+          }
         </article>
       }
     }
